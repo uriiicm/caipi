@@ -39,3 +39,7 @@ export const watchPresented = (onData, onError) =>
   onValue(ref(db, 'meta/presented'), (snap) => onData(snap.val() === true), onError)
 
 export const getTallies = async () => (await get(ref(db, 'tallies'))).val() || {}
+
+// Diferencia entre el reloj del dispositivo y el del servidor (ms), para no depender de la hora del celular.
+export const watchServerOffset = (onData) =>
+  onValue(ref(db, '.info/serverTimeOffset'), (snap) => onData(snap.val() || 0))

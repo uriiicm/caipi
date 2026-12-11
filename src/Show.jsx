@@ -171,7 +171,7 @@ function Slide({ slide, tallies, next }) {
   }
 }
 
-export default function Show() {
+export default function Show({ exitTo = `${BASE}admin` }) {
   const [tallies, setTallies] = useState(null)
   const [error, setError] = useState('')
   // El hash guarda la diapositiva: si recargas, sigues donde ibas.
@@ -246,7 +246,7 @@ export default function Show() {
           <span className="btn">▶ Comenzar presentación</span>
         </button>
       )}
-      <a className="exit" href={`${BASE}admin`} onClick={(e) => e.stopPropagation()}>✕ Salir</a>
+      <a className="exit" href={exitTo} onClick={(e) => e.stopPropagation()}>✕ Salir</a>
       <p className="hint-keys">→ / espacio: avanzar · ←: regresar · F: pantalla completa</p>
     </div>
   )

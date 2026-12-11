@@ -50,7 +50,7 @@ button:focus-visible, input:focus-visible { outline: 2px solid var(--gold-light)
 .lead { color: var(--muted); font-size: 1.1rem; max-width: 480px; }
 
 /* Buttons */
-.btn {
+.btn { text-decoration: none;
   font-family: var(--serif); font-weight: 700; letter-spacing: .2em; text-transform: uppercase;
   padding: 16px 48px; border: 1px solid var(--gold); border-radius: 2px;
   background: linear-gradient(135deg, var(--gold-light), var(--gold) 50%, var(--gold-dark));
@@ -188,3 +188,17 @@ button:focus-visible, input:focus-visible { outline: 2px solid var(--gold-light)
 .tab.logout { background: none; border-top: 0; border-left: 0; border-right: 0; margin-left: auto; }
 .tab.logout:hover { color: #ff9b9b; }
 .locked { text-align: center; line-height: 1.6; }
+
+/* Cuenta regresiva */
+.countdown { display: flex; flex-direction: column; align-items: center; gap: 12px; margin-top: 16px; }
+.countdown-label, .countdown-date { font-size: .75rem; letter-spacing: .3em; text-transform: uppercase; color: var(--muted); }
+.countdown-units { display: flex; gap: clamp(8px, 2vw, 16px); }
+.countdown-unit {
+  display: flex; flex-direction: column; align-items: center; gap: 4px; min-width: clamp(60px, 16vw, 84px);
+  padding: 12px 6px; background: var(--panel); border: 1px solid rgba(212,175,55,.3); border-radius: 2px;
+}
+.countdown-unit strong { font-family: var(--serif); font-size: clamp(1.6rem, 6vw, 2.4rem); color: var(--gold-light); font-variant-numeric: tabular-nums; animation: tick .4s ease both; }
+.countdown-unit span { font-size: .65rem; letter-spacing: .2em; text-transform: uppercase; color: var(--muted); }
+@keyframes tick { from { opacity: .3; transform: translateY(-6px); } }
+.link-home { color: var(--muted); font-size: .85rem; text-decoration: none; margin-top: 16px; }
+.link-home:hover { color: var(--gold-light); }

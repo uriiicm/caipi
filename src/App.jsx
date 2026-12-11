@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { PARTICIPANTS, CATEGORIES } from './data'
 import { hasVoted, submitVotes } from './firebase'
+import Countdown, { ShowButton } from './Countdown'
 
 const YEAR = new Date().getFullYear()
 const RULES = [
@@ -38,6 +39,7 @@ function Hero({ onStart }) {
       </h1>
       <p className="lead fade d3">La noche donde se reconoce lo mejor… y lo peor del equipo.</p>
       <button className="btn fade d4" onClick={onStart}>Votar</button>
+      <Countdown><ShowButton /></Countdown>
     </section>
   )
 }
