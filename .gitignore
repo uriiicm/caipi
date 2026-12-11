@@ -25,3 +25,6 @@ dist-ssr
 
 # caché de herramientas
 .impeccable
+
+# páginas de prueba temporales
+public/_*.html
