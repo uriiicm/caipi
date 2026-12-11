@@ -9,6 +9,7 @@ import { execFileSync } from 'node:child_process'
 import { readFileSync } from 'node:fs'
 import { CATEGORIES, PARTICIPANTS, winnersOf } from '../src/data.js'
 import { YEAR } from '../src/guion.js'
+import { diplomaPdf } from './diploma.mjs'
 
 const PROJECT = 'caipi-942af'
 const FROM = 'Premios Caipirinhos <premios@nopalcode.com>'
@@ -25,7 +26,7 @@ export function buildAwards(tallies, emails) {
       const email = person && emails[person.id]
       if (!email) { noEmail.push(`${c.name}: ${w.name}`); continue }
       const entry = byPerson.get(person.id) ?? { person, email, awards: [] }
-      entry.awards.push({ category: c.name, max, total, tie: winners.length > 1 })
+      entry.awards.push({ id: c.id, category: c.name, max, total, tie: winners.length > 1, final: c === CATEGORIES.at(-1) })
       byPerson.set(person.id, entry)
     }
   }
@@ -47,6 +48,7 @@ export function emailHtml({ person, awards }) {
       <h1 style="font-family:Georgia,serif;color:#f7e08a;font-size:30px;margin:12px 0 4px">¡Felicidades, ${esc(person.name)}!</h1>
       <p style="color:#9b927d;margin:0 0 20px">El club ha hablado y ${awards.length > 1 ? 'te llevas estos premios' : 'te llevas este premio'}:</p>
       <table role="presentation" width="100%" style="text-align:left">${rows}</table>
+      <p style="margin:20px 0 0;color:#ece6d6;font-size:14px">📎 ${awards.length > 1 ? 'Tus diplomas van adjuntos' : 'Tu diploma va adjunto'} en PDF, listo para descargar e imprimir.</p>
       <p style="margin:24px 0 0;color:#9b927d;font-size:13px">Lo que pasa en los Caipirinhos, se queda en los Caipirinhos.<br><a href="${SITE}" style="color:#d4af37">${SITE}</a></p>
     </td></tr>
   </table></body></html>`
@@ -77,6 +79,10 @@ async function main() {
 
   let failed = 0
   for (const r of recipients) {
+    const attachments = r.awards.map((a) => ({
+      filename: `diploma-${a.id}.pdf`,
+      content: diplomaPdf({ person: r.person, award: a, final: a.final }).toString('base64'),
+    }))
     const res = await fetch('https://api.resend.com/emails', {
       method: 'POST',
       headers: {
@@ -84,7 +90,7 @@ async function main() {
         // Si corres el script dos veces en 24 h, Resend no duplica el correo.
         'Idempotency-Key': `caipirinhos-${YEAR}-${r.person.id}`,
       },
-      body: JSON.stringify({ from: FROM, to: [r.email], subject: `🏆 ¡Ganaste en los Premios Caipirinhos ${YEAR}!`, html: emailHtml(r) }),
+      body: JSON.stringify({ from: FROM, to: [r.email], subject: `🏆 ¡Ganaste en los Premios Caipirinhos ${YEAR}!`, html: emailHtml(r), attachments }),
     })
     const body = await res.json().catch(() => ({}))
     if (res.ok) console.log(`✔ ${r.person.name}: enviado (${body.id})`)
