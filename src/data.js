@@ -37,3 +37,11 @@ export const CATEGORIES = [
   { name: 'Presidente del año', nominees: people('presidente', ['Cerezo', 'Enrique', 'Florentino', 'Laporta']) },
   { name: 'Pendejo del año' },
 ].map((c) => ({ id: slug(c.name), nominees: PARTICIPANTS, ...c }))
+
+// Ganador(es) con más votos; empate -> varios; sin votos -> ninguno.
+export function winnersOf(category, counts = {}) {
+  const total = Object.values(counts).reduce((a, b) => a + b, 0)
+  const max = Math.max(0, ...category.nominees.map((n) => counts[n.id] || 0))
+  const winners = max ? category.nominees.filter((n) => (counts[n.id] || 0) === max) : []
+  return { winners, max, total }
+}

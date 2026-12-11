@@ -1,16 +1,8 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
-import { BASE, CATEGORIES } from './data'
+import { BASE, CATEGORIES, winnersOf } from './data'
 import { getTallies, markPresented } from './firebase'
 import { YEAR, INTRO, CONTEXT, NOMINEES, SUSPENSE, OUTRO } from './guion'
 import './show.css'
-
-// Ganador(es) con más votos; empate -> varios; sin votos -> ninguno.
-export function winnersOf(category, counts = {}) {
-  const total = Object.values(counts).reduce((a, b) => a + b, 0)
-  const max = Math.max(0, ...category.nominees.map((n) => counts[n.id] || 0))
-  const winners = max ? category.nominees.filter((n) => (counts[n.id] || 0) === max) : []
-  return { winners, max, total }
-}
 
 const MUSIC_VOLUME = 0.15 // tenue
 const MUSIC_DUCKED = 0.05 // aún más bajo mientras suena la voz
