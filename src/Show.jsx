@@ -203,6 +203,11 @@ export default function Show() {
 
   useEffect(() => { if (slide.type === 'outro') markPresented().catch(console.error) }, [slide.type])
 
+  // Precarga todas las fotos al abrir, para que estén listas cuando aparezca cada categoría.
+  useEffect(() => {
+    for (const c of CATEGORIES) for (const n of c.nominees) new Image().src = n.photo
+  }, [])
+
   useEffect(() => { getTallies().then(setTallies, (e) => { console.error(e); setError('No se pudieron cargar los resultados.') }) }, [])
   useEffect(() => { history.replaceState(null, '', `#${index}`) }, [index])
 

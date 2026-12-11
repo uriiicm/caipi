@@ -40,7 +40,7 @@
 .headline.small { font-size: clamp(1.8rem, 5vw, 3.6rem); }
 .word { display: inline-block; white-space: nowrap; }
 .letter { display: inline-block; animation: letterIn .7s cubic-bezier(.2,.8,.2,1) both; }
-@keyframes letterIn { from { opacity: 0; transform: translateY(.6em) rotateX(90deg); filter: blur(6px); } }
+@keyframes letterIn { from { opacity: 0; transform: translateY(.6em) scaleY(.2); filter: blur(6px); } }
 .rule { width: min(320px, 60vw); height: 2px; background: linear-gradient(90deg, transparent, var(--accent), transparent); animation: ruleIn 1.2s ease both .6s; }
 @keyframes ruleIn { from { transform: scaleX(0); } }
 .context { max-width: 900px; font-size: clamp(1.1rem, 2.4vw, 1.8rem); line-height: 1.5; color: var(--text); font-weight: 300; animation: fadeUp 1.2s ease both 1.2s; }
@@ -59,7 +59,8 @@
 .nominees.small img { width: clamp(70px, 9vw, 130px); aspect-ratio: 1; filter: grayscale(1) brightness(.6); }
 .nominees figcaption { font-family: var(--serif); font-weight: 700; letter-spacing: .1em; font-size: clamp(.8rem, 1.5vw, 1.2rem); }
 .nominees .lit img { filter: none; transform: scale(1.12); border-color: var(--accent-light); box-shadow: 0 0 40px var(--accent); }
-@keyframes flipIn { from { opacity: 0; transform: perspective(600px) rotateY(90deg) translateY(30px); } }
+/* Animación plana (sin rotateY 3D): Safari a veces deja sin pintar elementos con giros 3D. */
+@keyframes flipIn { from { opacity: 0; transform: translateY(30px) scale(.8); } }
 
 /* Suspenso */
 .type-suspense .stage { animation: stageIn .9s both, shake .12s linear infinite 1s; }
@@ -118,3 +119,5 @@
 @media (max-width: 520px) { .start-overlay .btn { padding: 16px 24px; letter-spacing: .12em; } }
 /* En celular el subtítulo va debajo del contenido (no fijo al fondo) para no encimarse con las fotos. */
 @media (max-width: 520px) { .caption { position: static; margin: 0; } }
+/* En celular, espacio arriba para que el botón Salir no tape el contenido. */
+@media (max-width: 520px) { .stage { padding-top: 64px; } }

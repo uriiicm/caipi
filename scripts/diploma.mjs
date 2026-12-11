@@ -15,7 +15,7 @@ const esc = (s) => String(s).replace(/[&<>"]/g, (ch) => ({ '&': '&amp;', '<': '&
 export function diplomaHtml({ person, award, final = false }) {
   const accent = final ? '#ff6b6b' : '#d4af37'
   const light = final ? '#ffd0a0' : '#f7e08a'
-  const photo = readFileSync(join(PUBLIC, 'participantes', `${person.id}.png`)).toString('base64')
+  const photo = readFileSync(join(PUBLIC, 'participantes', `${person.id}.jpg`)).toString('base64')
   return `<!doctype html><html lang="es"><head><meta charset="utf-8">
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;900&family=Inter:wght@300;400&display=swap" rel="stylesheet">
 <style>
@@ -54,7 +54,7 @@ export function diplomaHtml({ person, award, final = false }) {
     <p class="eyebrow">Club de Fútbol · Temporada ${YEAR}</p>
     <h1>Premios Caipirinhos</h1>
     <p class="lead">Se otorga el presente reconocimiento a</p>
-    <div class="photo"><img src="data:image/png;base64,${photo}" alt=""></div>
+    <div class="photo"><img src="data:image/jpeg;base64,${photo}" alt=""></div>
     <p class="name">${esc(person.name)}</p>
     <div class="rule"></div>
     <p class="lead">por haber sido elegido por votación del club como</p>

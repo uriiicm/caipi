@@ -12,10 +12,10 @@ export const PARTICIPANTS = [
   { id: 'noel', name: 'Noel' },
   { id: 'uriel', name: 'Uriel' },
   { id: 'vladi', name: 'Vladi' },
-].map((p) => ({ ...p, photo: `${BASE}participantes/${p.id}.png` }))
+].map((p) => ({ ...p, photo: `${BASE}participantes/${p.id}.jpg` }))
 
 const people = (folder, names) =>
-  names.map((name) => ({ id: slug(name), name, photo: `${BASE}${folder}/${slug(name)}.png` }))
+  names.map((name) => ({ id: slug(name), name, photo: `${BASE}${folder}/${slug(name)}.jpg` }))
 
 // Sin acentos ni espacios: es la clave en Firebase (tallies/{categoria}/{nominado}).
 const slug = (s) => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/\s+/g, '-')
