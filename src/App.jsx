@@ -44,7 +44,7 @@ function Hero({ onStart }) {
 
 function Login({ onLogin }) {
   const [who, setWho] = useState(null)
-  const [phone, setPhone] = useState('')
+  const [email, setEmail] = useState('')
   const [error, setError] = useState('')
 
   const [loading, setLoading] = useState(false)
@@ -53,9 +53,8 @@ function Login({ onLogin }) {
     e.preventDefault()
     setLoading(true)
     try {
-      // shortcut: sin validación de teléfono por ahora; comparar con who.phone cuando se requiera.
       if (await hasVoted(who.id)) setError(`${who.name}, ya enviaste tu votación.`)
-      else onLogin(who)
+      else onLogin({ ...who, email: email.trim() })
     } catch (err) {
       console.error(err)
       setError('No se pudo conectar. Intenta de nuevo.')
@@ -78,7 +77,7 @@ function Login({ onLogin }) {
             key={p.id}
             className={`person pop ${who?.id === p.id ? 'selected' : ''}`}
             style={{ animationDelay: `${i * 60}ms` }}
-            onClick={() => { setWho(p); setPhone(''); setError('') }}
+            onClick={() => { setWho(p); setEmail(''); setError('') }}
           >
             <img src={p.photo} alt={p.name} />
             <span>{p.name}</span>
@@ -88,14 +87,15 @@ function Login({ onLogin }) {
 
       {who && (
         <form className="card login fade" onSubmit={submit} key={who.id}>
-          <label htmlFor="phone">Hola {who.name}, ingresa tu teléfono</label>
+          <label htmlFor="email">Hola {who.name}, ingresa tu correo electrónico</label>
+          <p className="hint">Lo usaremos para enviarte tu premio en caso de que ganes.</p>
           <input
-            id="phone" type="tel" inputMode="numeric" autoFocus autoComplete="off"
-            value={phone} onChange={(e) => { setPhone(e.target.value); setError('') }}
-            placeholder="Teléfono"
+            id="email" type="email" inputMode="email" autoFocus autoComplete="email" required
+            value={email} onChange={(e) => { setEmail(e.target.value); setError('') }}
+            placeholder="tucorreo@ejemplo.com"
           />
           {error && <p className="error" role="alert">{error}</p>}
-          <button className="btn" disabled={!phone.trim() || loading}>{loading ? 'Verificando…' : 'Entrar'}</button>
+          <button className="btn" disabled={!email.trim() || loading}>{loading ? 'Verificando…' : 'Entrar'}</button>
         </form>
       )}
     </section>
@@ -161,7 +161,7 @@ function Summary({ voter, votes, onSent }) {
     setSending(true)
     setError('')
     try {
-      await submitVotes(voter.id, votes)
+      await submitVotes(voter.id, votes, voter.email)
       onSent()
     } catch (err) {
       console.error(err)

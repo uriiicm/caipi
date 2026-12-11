@@ -13,11 +13,14 @@ export const hasVoted = async (voterId) => (await get(ref(db, `votes/${voterId}`
 
 // Estructura:
 //   votes/{votante}          -> { votes: { categoria: participante }, submittedAt }
+//   emails/{votante}         -> correo para enviar el premio (privado)
 //   tallies/{categoria}/{participante} -> conteo (listo para gráficas de pastel)
 // Una sola escritura multi-ruta: o se guarda todo o nada.
-export async function submitVotes(voterId, votes) {
+export async function submitVotes(voterId, votes, email) {
   const updates = {
     [`votes/${voterId}`]: { votes, submittedAt: serverTimestamp() },
+    // emails/ es privado (sin lectura pública): solo se ve desde la consola de Firebase.
+    [`emails/${voterId}`]: email,
   }
   for (const [category, participant] of Object.entries(votes)) {
     updates[`tallies/${category}/${participant}`] = increment(1)

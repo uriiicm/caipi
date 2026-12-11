@@ -1,18 +1,17 @@
 // Prefijo de rutas ("/" en local, "/caipi/" en GitHub Pages); '/' fuera de Vite (scripts de node).
 export const BASE = import.meta.env?.BASE_URL ?? '/'
 
-// shortcut: teléfonos de prueba en el código, moverlos a la BD cuando se conecte.
 export const PARTICIPANTS = [
-  { id: 'alan', name: 'Alan', phone: '1234' },
-  { id: 'arturo', name: 'Arturo', phone: '1234' },
-  { id: 'daniel', name: 'Daniel', phone: '1234' },
-  { id: 'eduardo', name: 'Eduardo', phone: '1234' },
-  { id: 'enrique', name: 'Enrique', phone: '1234' },
-  { id: 'marlom', name: 'Marlom', phone: '1234' },
-  { id: 'nestor', name: 'Néstor', phone: '1234' },
-  { id: 'noel', name: 'Noel', phone: '1234' },
-  { id: 'uriel', name: 'Uriel', phone: '1234' },
-  { id: 'vladi', name: 'Vladi', phone: '1234' },
+  { id: 'alan', name: 'Alan' },
+  { id: 'arturo', name: 'Arturo' },
+  { id: 'daniel', name: 'Daniel' },
+  { id: 'eduardo', name: 'Eduardo' },
+  { id: 'enrique', name: 'Enrique' },
+  { id: 'marlom', name: 'Marlom' },
+  { id: 'nestor', name: 'Néstor' },
+  { id: 'noel', name: 'Noel' },
+  { id: 'uriel', name: 'Uriel' },
+  { id: 'vladi', name: 'Vladi' },
 ].map((p) => ({ ...p, photo: `${BASE}participantes/${p.id}.png` }))
 
 const people = (folder, names) =>

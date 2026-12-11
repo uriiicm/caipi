@@ -7,6 +7,9 @@
         ".write": "!data.exists()"
       }
     },
+    "emails": {
+      "$voter": { ".write": "!data.exists()", ".validate": "newData.isString() && newData.val().matches(/^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$/)" }
+    },
     "meta": {
       "presented": { ".read": true, ".write": true, ".validate": "newData.isBoolean()" }
     },
