@@ -1,0 +1,152 @@
+GUION PREMIOS CAIPIRINHOS 2026
+Nombra cada audio con el id entre corchetes (ej. intro.mp3).
+
+[intro]
+Bienvenidos a la noche más esperada del año. Una temporada de goles, fallas, excusas y vergüenzas… y hoy, todo sale a la luz. Esto son… los Premios Caipirinhos.
+
+[ausente-del-ano-title]
+Hay quienes lo dan todo por el equipo… y hay quienes simplemente no dan señales de vida. Entrenamientos vacíos, partidos sin confirmar y un grupo de WhatsApp en visto. Este premio reconoce al fantasma oficial del club.
+
+[ausente-del-ano-nominees]
+Los nominados son…
+
+[ausente-del-ano-suspense]
+Y el Caipirinho a Ausente del año es para…
+
+[ausente-del-ano-reveal]
+(sin voz: aplausos / música; el ganador sale de los datos)
+
+[homosexual-del-ano-title]
+El abrazo que dura un segundo de más, la mirada sostenida en el vestidor y una sospechosa pasión por los festejos en grupo. Esta categoría premia al compa más cariñoso del equipo.
+
+[homosexual-del-ano-nominees]
+Los nominados son…
+
+[homosexual-del-ano-suspense]
+Y el Caipirinho a Homosexual del año es para…
+
+[homosexual-del-ano-reveal]
+(sin voz: aplausos / música; el ganador sale de los datos)
+
+[mandilon-del-ano-title]
+Pidió permiso para venir al partido. Se fue antes del tercer tiempo. Y cuando suena el teléfono, contesta: “¡Sí, amor, ya voy!”. Este premio es para quien entregó el corazón… y también las llaves de la casa.
+
+[mandilon-del-ano-nominees]
+Los nominados son…
+
+[mandilon-del-ano-suspense]
+Y el Caipirinho a Mandilón del año es para…
+
+[mandilon-del-ano-reveal]
+(sin voz: aplausos / música; el ganador sale de los datos)
+
+[pendejo-revelacion-title]
+Todo gran pendejo empieza en algún lado. Esta temporada, alguien nos sorprendió con un talento que nadie vio venir. Es la promesa, la nueva generación de la pendejez.
+
+[pendejo-revelacion-nominees]
+Los nominados son…
+
+[pendejo-revelacion-suspense]
+Y el Caipirinho a Pendejo revelación es para…
+
+[pendejo-revelacion-reveal]
+(sin voz: aplausos / música; el ganador sale de los datos)
+
+[payasito-del-ano-title]
+Nunca falta en el vestidor: el chiste malo, la broma pesada y la payasada en el peor momento. Si hubiera un torneo de risas… sería el campeón de goleo.
+
+[payasito-del-ano-nominees]
+Los nominados son…
+
+[payasito-del-ano-suspense]
+Y el Caipirinho a Payasito del año es para…
+
+[payasito-del-ano-reveal]
+(sin voz: aplausos / música; el ganador sale de los datos)
+
+[machista-del-ano-title]
+El control de la tele es suyo, la cerveza la sirve alguien más y la cocina, ni la conoce. Esta categoría reconoce al hombre que sigue viviendo en 1950.
+
+[machista-del-ano-nominees]
+Los nominados son…
+
+[machista-del-ano-suspense]
+Y el Caipirinho a Machista del año es para…
+
+[machista-del-ano-reveal]
+(sin voz: aplausos / música; el ganador sale de los datos)
+
+[gol-del-ano-title]
+Noventa minutos, cientos de intentos y un solo momento que nos dejó sin aliento. Un disparo que todavía se platica en la cancha. Esto es… el gol del año.
+
+[gol-del-ano-nominees]
+Los nominados son…
+
+[gol-del-ano-suspense]
+Y el Caipirinho a Gol del año es para…
+
+[gol-del-ano-reveal]
+(sin voz: aplausos / música; el ganador sale de los datos)
+
+[cagada-del-ano-title]
+Un autogol, un penal fallado, un despeje al cielo… o algo peor fuera de la cancha. Hay errores que se olvidan. Y hay errores que se premian.
+
+[cagada-del-ano-nominees]
+Los nominados son…
+
+[cagada-del-ano-suspense]
+Y el Caipirinho a Cagada del año es para…
+
+[cagada-del-ano-reveal]
+(sin voz: aplausos / música; el ganador sale de los datos)
+
+[pobreton-del-ano-title]
+“Luego te pago”. “Préstame para el refresco”. “Yo pongo la próxima”. Siempre corto de efectivo, pero nunca de excusas. Este premio va para el bolsillo más vacío del club.
+
+[pobreton-del-ano-nominees]
+Los nominados son…
+
+[pobreton-del-ano-suspense]
+Y el Caipirinho a Pobretón del año es para…
+
+[pobreton-del-ano-reveal]
+(sin voz: aplausos / música; el ganador sale de los datos)
+
+[tetas-del-ano-title]
+Una categoría de alto nivel técnico. Aquí no se juzga el talento con el balón, sino otros… atributos. Que el jurado decida con los ojos bien abiertos.
+
+[tetas-del-ano-nominees]
+Los nominados son…
+
+[tetas-del-ano-suspense]
+Y el Caipirinho a Tetas del año es para…
+
+[tetas-del-ano-reveal]
+(sin voz: aplausos / música; el ganador sale de los datos)
+
+[presidente-del-ano-title]
+Fichajes millonarios, decisiones polémicas y mucho poder en la mesa directiva. Ellos mueven los hilos del futbol. Pero solo uno puede ser el presidente del año.
+
+[presidente-del-ano-nominees]
+Los nominados son…
+
+[presidente-del-ano-suspense]
+Y el Caipirinho a Presidente del año es para…
+
+[presidente-del-ano-reveal]
+(sin voz: aplausos / música; el ganador sale de los datos)
+
+[pendejo-del-ano-title]
+Y llegamos al momento más esperado de la noche. La categoría reina. El máximo honor. Doce meses de errores, ocurrencias y decisiones cuestionables nos traen hasta aquí. Señoras y señores… el Pendejo del Año.
+
+[pendejo-del-ano-nominees]
+Los nominados son…
+
+[pendejo-del-ano-suspense]
+Y el Caipirinho a Pendejo del año es para…
+
+[pendejo-del-ano-reveal]
+(sin voz: aplausos / música; el ganador sale de los datos)
+
+[outro]
+Gracias por una temporada inolvidable. Nos vemos en los Premios Caipirinhos 2027. ¡Salud!

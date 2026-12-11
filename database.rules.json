@@ -1,0 +1,15 @@
+{
+  "rules": {
+    ".read": false,
+    "votes": {
+      "$voter": {
+        ".read": true,
+        ".write": "!data.exists()"
+      }
+    },
+    "tallies": {
+      ".read": true,
+      "$category": { "$participant": { ".write": true, ".validate": "newData.isNumber()" } }
+    }
+  }
+}

@@ -1,0 +1,33 @@
+import { initializeApp } from 'firebase/app'
+import { getDatabase, ref, get, update, increment, serverTimestamp, onValue } from 'firebase/database'
+
+const db = getDatabase(initializeApp({
+  apiKey: import.meta.env.VITE_FIREBASE_API_KEY,
+  authDomain: import.meta.env.VITE_FIREBASE_AUTH_DOMAIN,
+  databaseURL: import.meta.env.VITE_FIREBASE_DATABASE_URL,
+  projectId: import.meta.env.VITE_FIREBASE_PROJECT_ID,
+  appId: import.meta.env.VITE_FIREBASE_APP_ID,
+}))
+
+export const hasVoted = async (voterId) => (await get(ref(db, `votes/${voterId}`))).exists()
+
+// Estructura:
+//   votes/{votante}          -> { votes: { categoria: participante }, submittedAt }
+//   tallies/{categoria}/{participante} -> conteo (listo para gráficas de pastel)
+// Una sola escritura multi-ruta: o se guarda todo o nada.
+export async function submitVotes(voterId, votes) {
+  const updates = {
+    [`votes/${voterId}`]: { votes, submittedAt: serverTimestamp() },
+  }
+  for (const [category, participant] of Object.entries(votes)) {
+    updates[`tallies/${category}/${participant}`] = increment(1)
+  }
+  await update(ref(db), updates)
+}
+
+// Escucha los conteos en vivo; devuelve la función para dejar de escuchar.
+export const watchTallies = (onData, onError) =>
+  onValue(ref(db, 'tallies'), (snap) => onData(snap.val() || {}), onError)
+
+// Foto fija de los conteos al momento de correr la presentación.
+export const getTallies = async () => (await get(ref(db, 'tallies'))).val() || {}
