@@ -11,8 +11,9 @@ const path = '/' + location.pathname.slice(BASE.length)
 
 createRoot(document.getElementById('root')).render(
   <StrictMode>
-    {path.startsWith('/admin/presentacion') ? <AdminGate><PublicShowGate><Show /></PublicShowGate></AdminGate>
-      : path.startsWith('/presentacion') ? <PublicShowGate><Show exitTo={BASE} /></PublicShowGate>
+    {/* /presentacion y /admin/presentacion: login de admin y luego cuenta regresiva hasta la hora */}
+    {path.startsWith('/admin/presentacion') || path.startsWith('/presentacion')
+      ? <AdminGate><PublicShowGate><Show /></PublicShowGate></AdminGate>
       : path.startsWith('/admin') ? <Admin /> : <App />}
   </StrictMode>,
 )

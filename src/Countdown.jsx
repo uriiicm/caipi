@@ -42,9 +42,9 @@ export default function Countdown({ label = 'La presentación comienza en', chil
   )
 }
 
-// Botón público para la presentación, que aparece al terminar la cuenta.
+// Botón que aparece al terminar la cuenta: lleva al login de admin y de ahí a la presentación.
 export function ShowButton() {
-  return <a className="btn fade" href={`${BASE}presentacion`}>Ver presentación</a>
+  return <a className="btn fade" href={`${BASE}admin/presentacion`}>Ver presentación</a>
 }
 
 // Página /presentacion: cuenta regresiva a pantalla completa hasta la hora; luego la presentación.
