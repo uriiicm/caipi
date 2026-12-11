@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import { Fragment, useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { BASE, CATEGORIES, winnersOf } from './data'
 import { getTallies, markPresented } from './firebase'
 import { YEAR, INTRO, CONTEXT, NOMINEES, SUSPENSE, OUTRO } from './guion'
@@ -47,9 +47,19 @@ function Confetti() {
 }
 
 // Texto que entra letra por letra.
+// Texto que entra letra por letra. Cada palabra va junta (sin cortes) y el salto de línea
+// ocurre solo entre palabras, para que en celular el título no se salga de la pantalla.
 function Letters({ text, delay = 0, step = 40 }) {
-  return [...text].map((ch, i) => (
-    <span key={i} className="letter" style={{ animationDelay: `${delay + i * step}ms` }}>{ch === ' ' ? ' ' : ch}</span>
+  let n = 0
+  return text.split(' ').map((word, w) => (
+    <Fragment key={w}>
+      {w > 0 && ' '}
+      <span className="word">
+        {[...word].map((ch) => (
+          <span key={n} className="letter" style={{ animationDelay: `${delay + n++ * step}ms` }}>{ch}</span>
+        ))}
+      </span>
+    </Fragment>
   ))
 }
 
