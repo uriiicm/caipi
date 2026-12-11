@@ -44,8 +44,9 @@
 .rule { width: min(320px, 60vw); height: 2px; background: linear-gradient(90deg, transparent, var(--accent), transparent); animation: ruleIn 1.2s ease both .6s; }
 @keyframes ruleIn { from { transform: scaleX(0); } }
 .context { max-width: 900px; font-size: clamp(1.1rem, 2.4vw, 1.8rem); line-height: 1.5; color: var(--text); font-weight: 300; animation: fadeUp 1.2s ease both 1.2s; }
+/* Centrado con left/right + margin, no con transform: la animación fadeUp reescribe transform y lo descentraba. */
 .caption {
-  position: absolute; bottom: 9vh; left: 50%; transform: translateX(-50%); width: min(900px, calc(100% - 32px));
+  position: absolute; bottom: 9vh; left: 16px; right: 16px; max-width: 900px; margin: 0 auto;
   font-size: clamp(1rem, 2vw, 1.5rem); line-height: 1.5; color: var(--text); font-weight: 300; animation: fadeUp 1s ease both 1.8s;
 }
 .badge { border-color: var(--accent); color: var(--accent-light); }
@@ -115,3 +116,5 @@
 }
 .start-overlay .btn { max-width: calc(100% - 32px); }
 @media (max-width: 520px) { .start-overlay .btn { padding: 16px 24px; letter-spacing: .12em; } }
+/* En celular el subtítulo va debajo del contenido (no fijo al fondo) para no encimarse con las fotos. */
+@media (max-width: 520px) { .caption { position: static; margin: 0; } }
