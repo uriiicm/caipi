@@ -1,9 +1,9 @@
 import { useEffect, useState } from 'react'
-import { CATEGORIES, PARTICIPANTS } from './data'
-import { watchTallies } from './firebase'
+import { BASE, CATEGORIES, PARTICIPANTS } from './data'
+import { watchTallies, watchPresented } from './firebase'
 
 // shortcut: clave en el cliente, cualquiera que lea el JS la ve; usar Firebase Auth si se necesita seguridad real.
-const ADMIN_KEY = '123'
+const ADMIN_KEY = 'caipi123'
 // Paleta categórica validada (modo oscuro); el color sigue al nominado, no a su posición.
 const COLORS = ['#338ced', '#e76624', '#00a888', '#d28e05', '#e24d8b', '#0aac23', '#9887ef', '#eb6263']
 const OTHER = '#6b665c'
@@ -12,6 +12,7 @@ const OTHER = '#6b665c'
 const session = {
   get: () => { try { return localStorage.getItem('admin') === '1' } catch { return false } },
   set: () => { try { localStorage.setItem('admin', '1') } catch { /* sin storage: pedirá la clave otra vez */ } },
+  clear: () => { try { localStorage.removeItem('admin') } catch { /* nada que borrar */ } },
 }
 
 // Slices en orden fijo de nominados; más de 8 con votos -> los menores se agrupan en "Otros".
@@ -151,16 +152,22 @@ export function AdminGate({ children }) {
 }
 
 export default function Admin() {
+  const [presented, setPresented] = useState(null) // null = cargando
+  useEffect(() => watchPresented(setPresented, (e) => { console.error(e); setPresented(false) }), [])
+
   return (
     <AdminGate>
       <main className="screen admin">
         <p className="eyebrow">Panel de administración</p>
         <h1 className="title admin-title">Resultados <span className="shine">Caipirinhos</span></h1>
         <nav className="tabs">
-          <span className="tab active">Resultados</span>
-          <a className="tab" href="/admin/presentacion" target="_blank" rel="noopener">Presentación ↗</a>
+          {presented && <span className="tab active">Resultados</span>}
+          <a className="tab" href={`${BASE}admin/presentacion`} target="_blank" rel="noopener">Presentación ↗</a>
+          <button className="tab logout" onClick={() => { session.clear(); location.assign(`${BASE}admin`) }}>Cerrar sesión</button>
         </nav>
-        <Dashboard />
+        {presented === null ? <p className="muted">Cargando…</p>
+          : presented ? <Dashboard />
+          : <p className="card muted fade locked">Los resultados se mostrarán cuando la presentación se haya reproducido completa al menos una vez.</p>}
       </main>
     </AdminGate>
   )

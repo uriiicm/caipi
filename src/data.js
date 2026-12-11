@@ -1,3 +1,6 @@
+// Prefijo de rutas ("/" en local, "/caipi/" en GitHub Pages); '/' fuera de Vite (scripts de node).
+export const BASE = import.meta.env?.BASE_URL ?? '/'
+
 // shortcut: teléfonos de prueba en el código, moverlos a la BD cuando se conecte.
 export const PARTICIPANTS = [
   { id: 'alan', name: 'Alan', phone: '1234' },
@@ -10,10 +13,10 @@ export const PARTICIPANTS = [
   { id: 'noel', name: 'Noel', phone: '1234' },
   { id: 'uriel', name: 'Uriel', phone: '1234' },
   { id: 'vladi', name: 'Vladi', phone: '1234' },
-].map((p) => ({ ...p, photo: `/participantes/${p.id}.png` }))
+].map((p) => ({ ...p, photo: `${BASE}participantes/${p.id}.png` }))
 
 const people = (folder, names) =>
-  names.map((name) => ({ id: slug(name), name, photo: `/${folder}/${slug(name)}.png` }))
+  names.map((name) => ({ id: slug(name), name, photo: `${BASE}${folder}/${slug(name)}.png` }))
 
 // Sin acentos ni espacios: es la clave en Firebase (tallies/{categoria}/{nominado}).
 const slug = (s) => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/\s+/g, '-')

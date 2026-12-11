@@ -185,3 +185,6 @@ button:focus-visible, input:focus-visible { outline: 2px solid var(--gold-light)
 .tab { padding: 10px 20px; font-family: var(--serif); letter-spacing: .1em; color: var(--muted); text-decoration: none; border-bottom: 2px solid transparent; transition: color .2s; }
 .tab:hover { color: var(--gold-light); }
 .tab.active { color: var(--gold); border-bottom-color: var(--gold); }
+.tab.logout { background: none; border-top: 0; border-left: 0; border-right: 0; margin-left: auto; }
+.tab.logout:hover { color: #ff9b9b; }
+.locked { text-align: center; line-height: 1.6; }

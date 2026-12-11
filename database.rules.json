@@ -7,6 +7,9 @@
         ".write": "!data.exists()"
       }
     },
+    "meta": {
+      "presented": { ".read": true, ".write": true, ".validate": "newData.isBoolean()" }
+    },
     "tallies": {
       ".read": true,
       "$category": { "$participant": { ".write": true, ".validate": "newData.isNumber()" } }

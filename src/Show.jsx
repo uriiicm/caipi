@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
-import { CATEGORIES } from './data'
-import { getTallies } from './firebase'
+import { BASE, CATEGORIES } from './data'
+import { getTallies, markPresented } from './firebase'
 import { YEAR, INTRO, CONTEXT, NOMINEES, SUSPENSE, OUTRO } from './guion'
 import './show.css'
 
@@ -180,7 +180,7 @@ export default function Show() {
   const [started, setStarted] = useState(false)
   const start = (e) => {
     e.stopPropagation()
-    music.current ??= Object.assign(new Audio('/audio/fondo.mp3'), { loop: true, volume: MUSIC_VOLUME })
+    music.current ??= Object.assign(new Audio(`${BASE}audio/fondo.mp3`), { loop: true, volume: MUSIC_VOLUME })
     music.current.play().catch(console.error)
     setStarted(true)
   }
@@ -191,13 +191,15 @@ export default function Show() {
   // Narración de la categoría en su diapositiva de título; baja la música mientras habla.
   useEffect(() => {
     if (!started || slide.type !== 'title') return
-    const voice = new Audio(`/audio/${slide.category.id}.mp3`)
+    const voice = new Audio(`${BASE}audio/${slide.category.id}.mp3`)
     const duck = (on) => { if (music.current) music.current.volume = on ? MUSIC_DUCKED : MUSIC_VOLUME }
     voice.onplay = () => duck(true)
     voice.onended = () => duck(false)
     voice.play().catch(console.error)
     return () => { voice.pause(); duck(false) }
   }, [started, slide])
+
+  useEffect(() => { if (slide.type === 'outro') markPresented().catch(console.error) }, [slide.type])
 
   useEffect(() => { getTallies().then(setTallies, (e) => { console.error(e); setError('No se pudieron cargar los resultados.') }) }, [])
   useEffect(() => { history.replaceState(null, '', `#${index}`) }, [index])
@@ -237,7 +239,7 @@ export default function Show() {
           <span className="btn">▶ Comenzar presentación</span>
         </button>
       )}
-      <a className="exit" href="/admin" onClick={(e) => e.stopPropagation()}>✕ Salir</a>
+      <a className="exit" href={`${BASE}admin`} onClick={(e) => e.stopPropagation()}>✕ Salir</a>
       <p className="hint-keys">→ / espacio: avanzar · ←: regresar · F: pantalla completa</p>
     </div>
   )
